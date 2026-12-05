@@ -50,7 +50,7 @@ class Auth
 	const HASH_DBVERSION = 110;
 
 	// Password of the "admin" account created by sql/install.sql
-	const DEFAULT_PASSWORD = '123456';
+	const DEFAULT_PASSWORD = 'VehGQc3T48BNg7HTd0yD';
 
 	// Failed logins are counted over LOCKOUT_WINDOW seconds. One address gets
 	// MAX_FAILURES_PER_IP of them, then is refused until the window has passed.
