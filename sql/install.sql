@@ -1845,7 +1845,7 @@ INSERT INTO `hlstats_ClanTags` (`pattern`, `position`) VALUES
 
 CREATE TABLE IF NOT EXISTS `hlstats_Countries` (
   `flag` varchar(16) NOT NULL,
-  `name` varchar(50) NOT NULL,
+  `name` varchar(100) NOT NULL,
   PRIMARY KEY  (`flag`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
