@@ -3917,7 +3917,11 @@ CREATE TABLE IF NOT EXISTS `hlstats_Passkeys` (
   `last_used` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `credential_id` (`credential_id`),
-  KEY `username` (`username`)
+  KEY `username` (`username`),
+  CONSTRAINT `fk_passkeys_user`
+  FOREIGN KEY (`username`) REFERENCES `hlstats_Users` (`username`)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3932,7 +3936,11 @@ CREATE TABLE IF NOT EXISTS `hlstats_TwoFactor` (
   `last_step` bigint(20) unsigned NOT NULL default '0',
   `created` int(10) unsigned NOT NULL default '0',
   `last_used` int(10) unsigned NOT NULL default '0',
-  PRIMARY KEY (`username`)
+  PRIMARY KEY (`username`),
+  CONSTRAINT `fk_twofactor_user`
+  FOREIGN KEY (`username`) REFERENCES `hlstats_Users` (`username`)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3947,7 +3955,11 @@ CREATE TABLE IF NOT EXISTS `hlstats_RecoveryCodes` (
   `code_hash` char(64) NOT NULL,
   `used` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `username_code` (`username`, `code_hash`)
+  UNIQUE KEY `username_code` (`username`, `code_hash`),
+  CONSTRAINT `fk_recoverycodes_user`
+  FOREIGN KEY (`username`) REFERENCES `hlstats_Users` (`username`)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -4177,7 +4189,10 @@ CREATE TABLE IF NOT EXISTS `hlstats_PlayerNames` (
   `shots` int(11) unsigned NOT NULL default '0',
   `hits` int(11) unsigned NOT NULL default '0',
   PRIMARY KEY  (`playerId`,`name`),
-  KEY `name16` (`name`(16))
+  KEY `name16` (`name`(16)),
+  ADD CONSTRAINT `fk_playernames_player`
+  FOREIGN KEY (`playerId`) REFERENCES `hlstats_Players` (`playerId`)
+  ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -4292,7 +4307,10 @@ CREATE TABLE IF NOT EXISTS `hlstats_PlayerUniqueIds` (
   `game` varchar(32) NOT NULL default '',
   `merge` int(10) unsigned default NULL,
   PRIMARY KEY  (`uniqueId`,`game`),
-  KEY `playerId` (`playerId`)
+  KEY `playerId` (`playerId`),
+  CONSTRAINT `fk_uniqueids_player`
+  FOREIGN KEY (`playerId`) REFERENCES `hlstats_Players` (`playerId`)
+  ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
