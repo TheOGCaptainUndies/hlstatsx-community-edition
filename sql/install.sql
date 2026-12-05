@@ -4079,7 +4079,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Options_Choices` (
   `keyname` varchar(32) NOT NULL,
   `value` varchar(128) NOT NULL,
   `text` varchar(128) NOT NULL default '',
-  `isDefault` tinyint(1) NOT NULL default '0',
+  `isDefault` tinyint(1) NOT NULL default '1',
   PRIMARY KEY  (`keyname`,`value`),
   KEY `keyname` (`keyname`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
