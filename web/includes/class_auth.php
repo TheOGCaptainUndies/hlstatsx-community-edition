@@ -796,8 +796,6 @@ class Auth
 		return $container->get(\Repository\LoginFailureRepository::class);
 	}
 
-	// Accounts still stored with the legacy hash of DEFAULT_PASSWORD (never
-	// logged in since install). Accounts already rehashed are caught at login.
 	static function usersWithDefaultPassword()
     {
         global $db;
