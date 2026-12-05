@@ -4190,7 +4190,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_PlayerNames` (
   `hits` int(11) unsigned NOT NULL default '0',
   PRIMARY KEY  (`playerId`,`name`),
   KEY `name16` (`name`(16)),
-  ADD CONSTRAINT `fk_playernames_player`
+  CONSTRAINT `fk_playernames_player`
   FOREIGN KEY (`playerId`) REFERENCES `hlstats_Players` (`playerId`)
   ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
