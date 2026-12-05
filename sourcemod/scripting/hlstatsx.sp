@@ -1854,7 +1854,7 @@ void SendSayText2(const int[] clients, int count, int author, const char[] messa
 	if (g_bProtobuf)
 	{
 		Protobuf pb = UserMessageToProtobuf(hMsg);
-		pb.SetInt("ent_idx", 0);
+		pb.SetInt("ent_idx", author);
 		pb.SetBool("chat", false);
 		pb.SetString("msg_name", message);
 		pb.AddString("params", "");
