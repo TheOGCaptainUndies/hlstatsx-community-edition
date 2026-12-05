@@ -800,28 +800,29 @@ class Auth
 	// Accounts still stored with the legacy hash of DEFAULT_PASSWORD (never
 	// logged in since install). Accounts already rehashed are caught at login.
 	static function usersWithDefaultPassword()
-	{
-		global $db;
+    {
+        global $db;
 
-		$result = $db->query("
-			SELECT
-				username
-			FROM
-				hlstats_Users
-			WHERE
-				password = '" . md5(self::DEFAULT_PASSWORD) . "'
-			ORDER BY
-				username
-		");
+        $result = $db->query("
+            SELECT
+                username,
+                password
+            FROM
+                hlstats_Users
+            ORDER BY
+                username
+        ");
 
-		$users = array();
-		while ($row = $db->fetch_array($result)) {
-			$users[] = $row['username'];
-		}
-		$db->free_result($result);
+        $users = array();
+        while ($row = $db->fetch_array($result)) {
+            if (password_verify(self::DEFAULT_PASSWORD, $row['password'])) {
+                $users[] = $row['username'];
+            }
+        }
+        $db->free_result($result);
 
-		return $users;
-	}
+        return $users;
+    }
 
 	// Why $password can't be used for $username, or null when it can
 	static function passwordProblem($username, $password)
