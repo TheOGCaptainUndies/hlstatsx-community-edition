@@ -28,8 +28,7 @@ if (!defined('IN_HLSTATS')) {
 /**
  * Admin login, shared by pages/admin.php and pages/chat.php.
  *
- * Passwords are stored with password_hash(). Legacy unsalted MD5 hashes are
- * still accepted and replaced on the next successful login. The session only
+ * Passwords are stored with password_hash(). The session only
  * keeps the username, access level, last activity time and a fingerprint of
  * the stored hash, so changing or deleting a user ends their sessions.
  *
