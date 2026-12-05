@@ -3798,8 +3798,7 @@ CREATE TABLE `hlstats_Maps_Counts` (
   `kills` int(11) NOT NULL,
   `headshots` int(11) NOT NULL,
   PRIMARY KEY (`rowId`),
-  UNIQUE KEY  (`game`,`map`),
-  INDEX ( `rowId` )
+  UNIQUE KEY  (`game`,`map`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `hlstats_Mods_Defaults` (
@@ -4081,7 +4080,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Options_Choices` (
   `keyname` varchar(32) NOT NULL,
   `value` varchar(128) NOT NULL,
   `text` varchar(128) NOT NULL default '',
-  `isDefault` tinyint(1) NOT NULL default '1',
+  `isDefault` tinyint(1) NOT NULL default '0',
   PRIMARY KEY  (`keyname`,`value`),
   KEY `keyname` (`keyname`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -4101,8 +4100,8 @@ INSERT INTO `hlstats_Options_Choices` (`keyname`, `value`, `text`, `isDefault`) 
 ('nav_cheaters', '1', 'Show', 0),
 ('show_weapon_target_flash', '1', 'Flash hitbox', 1),
 ('show_weapon_target_flash', '0', 'HTML Table', 0),
-('show_server_load_image', '1', 'Show', 0),
-('show_server_load_image', '0', 'Hide', 1),
+('show_server_load_image', '1', 'Show', 1),
+('show_server_load_image', '0', 'Hide', 0),
 ('countrydata', '1', 'Show', 1),
 ('countrydata', '0', 'Hide', 0),
 ('gamehome_show_awards', '1', 'Show', 0),
@@ -4158,8 +4157,8 @@ INSERT INTO `hlstats_Options_Choices` (`keyname`, `value`, `text`, `isDefault`) 
 ('DNSResolveIP', '0', 'No', 0),
 ('Rcon', '1', 'Yes', 1),
 ('Rcon', '0', 'No', 0),
-('RconIgnoreSelf', '0', 'No', 1),
-('RconIgnoreSelf', '1', 'Yes', 0),
+('RconIgnoreSelf', '0', 'No', 0),
+('RconIgnoreSelf', '1', 'Yes', 1),
 ('RconRecord', '0', 'No', 1),
 ('RconRecord', '1', 'Yes', 0),
 ('Mode', 'Normal', 'Steam ID (recommended)', 1),
@@ -4182,8 +4181,8 @@ INSERT INTO `hlstats_Options_Choices` (`keyname`, `value`, `text`, `isDefault`) 
 ('GlobalChat', '2', 'Broadcast to admins', 0),
 ('SkillRatioCap', '0', 'No', 1),
 ('SkillRatioCap', '1', 'Yes', 0),
-('UseGeoIPBinary', '0', 'GeoIP lookup via database', 1),
-('UseGeoIPBinary', '1', 'GeoIP lookup via binary file', 0),
+('UseGeoIPBinary', '0', 'GeoIP lookup via database', 0),
+('UseGeoIPBinary', '1', 'GeoIP lookup via binary file', 1),
 ('counter_enabled', '1', 'Yes', 1),
 ('counter_enabled', '0', 'No', 0),
 ('showqueries', '0', 'No', 1),
