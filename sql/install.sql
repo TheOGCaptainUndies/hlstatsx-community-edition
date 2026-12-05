@@ -1358,7 +1358,7 @@ INSERT INTO `hlstats_Awards` (`awardType`, `game`, `code`, `name`, `verb`) VALUE
 ('W', 'l4d2', 'tank_claw', 'Burger Tank', 'kills with Tank''s Claws'),
 ('W', 'l4d2', 'tank_rock', 'Rock Star', 'kills with Tank''s Rock'),
 ('O', 'l4d2', 'hunter_punter', 'Hunter Punter', 'hunter punts'),
-('O', 'l4d2', 'protect_teammate', 'Protector', 'hunter punts'),
+('O', 'l4d2', 'protect_teammate', 'Protector', 'teammate protections'),
 ('W', 'l4d2', 'latency', 'Lowest Ping', 'ms average connection'),
 ('O', 'l4d2', 'defibrillated_teammate', 'Dr. Shocker', 'teammates defibrillated'),
 ('O', 'l4d2', 'used_adrenaline', 'Adrenaline Junkie', 'adrenaline shots used'),
