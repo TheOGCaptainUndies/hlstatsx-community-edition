@@ -3796,7 +3796,8 @@ CREATE TABLE `hlstats_Maps_Counts` (
   `map` varchar(64) NOT NULL,
   `kills` int(11) NOT NULL,
   `headshots` int(11) NOT NULL,
-  PRIMARY KEY  (`game`,`map`),
+  PRIMARY KEY (`rowId`),
+  UNIQUE KEY  (`game`,`map`),
   INDEX ( `rowId` )
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
