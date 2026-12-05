@@ -1014,25 +1014,12 @@ class Auth
 	{
 		$stored = (string) $stored;
 
-		if (self::isLegacyHash($stored)) {
-			// As slow as a bcrypt check, so failed logins can't single out the accounts
-			// still on MD5, the likeliest to have the default password
-			password_verify($password, self::DUMMY_HASH);
-
-			return hash_equals(strtolower($stored), md5($password));
-		}
-
 		return password_verify($password, $stored);
 	}
 
 	static function needsRehash($stored)
 	{
-		return self::isLegacyHash($stored) || password_needs_rehash($stored, PASSWORD_DEFAULT);
-	}
-
-	static function isLegacyHash($stored)
-	{
-		return (bool) preg_match('/^[0-9a-f]{32}$/i', (string) $stored);
+		return password_needs_rehash($stored, PASSWORD_DEFAULT);
 	}
 
 	// Before updater 110 the column is varchar(32) and would truncate a new hash,
