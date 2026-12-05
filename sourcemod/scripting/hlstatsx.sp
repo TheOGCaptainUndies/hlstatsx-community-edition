@@ -68,7 +68,7 @@ ConVar hlx_block_status;
 ConVar sv_tags;
 
 static const char blocked_commands[][] = { "rank", "skill", "points", "place", "session", "session_data",
-                                     "kpd", "kdratio", "kdeath", "next", "load", "status", "servers",
+                                     "kpd", "kdratio", "kdeath", "next", "load", "servers",
                                      "top20", "top10", "top5", "clans", "bans", "cheaters", "statsme", "weapons",
                                      "weapon", "action", "actions", "accuracy", "targets", "target", "kills",
                                      "kill", "player_kills", "cmd", "cmds", "command", "hlx_display 0",
@@ -1671,6 +1671,16 @@ public Action hlx_block_commands(int client, const char[] command, int argc)
 
 	bool is_menu_command;
 	bool is_hlx_command = g_hBlockedCommands.GetValue(user_command[start_index], is_menu_command);
+
+	// Check "status" separately using start_index (strips leading '/')
+	if (!is_hlx_command && StrEqual(user_command[start_index], "status", false))
+	{
+		if (!hlx_block_status.BoolValue)
+		{
+			return Plugin_Continue;
+		}
+		is_hlx_command = true;
+	}
 
 	if (hlx_block_chat_commands.IntValue <= 0)
 	{
