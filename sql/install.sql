@@ -6772,10 +6772,10 @@ CREATE TABLE IF NOT EXISTS `hlstats_Trend` (
 --
 
 CREATE TABLE IF NOT EXISTS `hlstats_Users` (
-  `username` varchar(16) NOT NULL default '',
-  `password` varchar(255) NOT NULL default '',
-  `acclevel` int(11) NOT NULL default '0',
-  `playerId` int(11) NOT NULL default '0',
+  `username` VARCHAR(16) NOT NULL default '',
+  `password` VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `acclevel` INT(11) NOT NULL default '0',
+  `playerId` INT(11) NOT NULL default '0',
   PRIMARY KEY  (`username`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
