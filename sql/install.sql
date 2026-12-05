@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS `geoLiteCity_Blocks` (
   `startIpNum` bigint(11) unsigned NOT NULL default '0',
   `endIpNum` bigint(11) unsigned NOT NULL default '0',
   `locId` bigint(11) unsigned NOT NULL default '0'
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS `geoLiteCity_Location` (
   `latitude` decimal(14,4) default NULL,
   `longitude` decimal(14,4) default NULL,
   PRIMARY KEY  (`locId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Actions` (
   PRIMARY KEY  (`id`),
   UNIQUE KEY `gamecode` (`code`,`game`,`team`),
   KEY `code` (`code`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Actions`
@@ -805,7 +805,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Awards` (
   `g_winner_count` int(10) unsigned default NULL,  
   PRIMARY KEY  (`awardId`),
   UNIQUE KEY `code` (`game`,`awardType`,`code`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Awards`
@@ -1786,7 +1786,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Clans` (
   PRIMARY KEY  (`clanId`),
   UNIQUE KEY `tag` (`game`,`tag`),
   KEY `game` (`game`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -1800,7 +1800,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_ClanTags` (
   `position` enum('EITHER','START','END') NOT NULL default 'EITHER',
   PRIMARY KEY  (`id`),
   UNIQUE KEY `pattern` (`pattern`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_ClanTags`
@@ -1847,7 +1847,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Countries` (
   `flag` varchar(16) NOT NULL,
   `name` varchar(50) NOT NULL,
   PRIMARY KEY  (`flag`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Countries`
@@ -2115,7 +2115,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Admin` (
   `message` varchar(255) NOT NULL default '',
   `playerName` varchar(64) NOT NULL default '',
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2133,7 +2133,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_ChangeName` (
   `newName` varchar(64) NOT NULL default '',
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- --------------------------------------------------------
@@ -2151,7 +2151,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_ChangeRole` (
   `role` varchar(64) NOT NULL default '',
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2168,7 +2168,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_ChangeTeam` (
   `team` varchar(64) NOT NULL default '',
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2188,7 +2188,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Chat` (
   KEY `playerId` (`playerId`,`eventTime`),
   KEY `serverId` (`serverId`),
   FULLTEXT KEY `message` (`message`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2208,7 +2208,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Connects` (
   `eventTime_Disconnect` datetime default NULL,
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2224,7 +2224,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Disconnects` (
   `playerId` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2240,7 +2240,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Entries` (
   `playerId` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`,`serverId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2273,7 +2273,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Frags` (
   KEY `map` (`map`(5)),
   KEY `weapon16` (`weapon`(16)),
   KEY `killerRole` (`killerRole`(8))
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2290,7 +2290,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Latency` (
   `ping` int(32) unsigned NOT NULL default '0',
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2312,7 +2312,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_PlayerActions` (
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`,`actionId`,`bonus`),
   KEY `actionId` (`actionId`,`playerId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2339,7 +2339,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_PlayerPlayerActions` (
   KEY `playerId` (`playerId`),
   KEY `actionId` (`actionId`),
 	KEY `victimId` (`victimId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2357,7 +2357,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Rcon` (
   `password` varchar(128) NOT NULL default '',
   `command` varchar(255) NOT NULL default '',
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2381,7 +2381,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Statsme` (
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`,`weapon`,`shots`,`hits`,`headshots`,`damage`,`kills`,`deaths`),
   KEY `weapon` (`weapon`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2406,7 +2406,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Statsme2` (
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`,`weapon`,`head`,`chest`,`stomach`,`leftarm`,`rightarm`,`leftleg`,`rightleg`),
   KEY `weapon` (`weapon`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2423,7 +2423,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_StatsmeLatency` (
   `ping` int(6) unsigned NOT NULL default '0',
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2440,7 +2440,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_StatsmeTime` (
   `time` time NOT NULL default '00:00:00',
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2460,7 +2460,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Suicides` (
   `pos_z` MEDIUMINT default NULL,
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2479,7 +2479,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_TeamBonuses` (
   PRIMARY KEY  (`id`),
   KEY `playerId` (`playerId`),
   KEY `actionId` (`actionId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2504,7 +2504,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Teamkills` (
   PRIMARY KEY  (`id`),
   KEY `killerId` (`killerId`),
   KEY `victimId` (`victimId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2518,7 +2518,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Games` (
   `hidden` enum('0','1') NOT NULL default '0',
   `realgame` varchar(32) NOT NULL default 'hl2mp',
   PRIMARY KEY  (`code`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Games`
@@ -2560,7 +2560,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Games_Defaults` (
   `parameter` varchar(50) NOT NULL,
   `value` varchar(128) NOT NULL,
   PRIMARY KEY  (`code`,`parameter`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Games_Defaults`
@@ -3240,7 +3240,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Games_Supported` (
   `code` varchar(32) NOT NULL,
   `name` varchar(128) NOT NULL,
   PRIMARY KEY  (`code`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Games_Supported`
@@ -3295,7 +3295,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Heatmap_Config` (
   `cropy2` int(11) NOT NULL default '0',
   PRIMARY KEY  (`id`),
   UNIQUE KEY `gamemap` (`map`, `game`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Heatmap_Config`
@@ -3754,7 +3754,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_HostGroups` (
   `pattern` varchar(255) NOT NULL default '',
   `name` varchar(255) NOT NULL default '',
   PRIMARY KEY  (`id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
 
 -- --------------------------------------------------------
 
@@ -3798,14 +3798,14 @@ CREATE TABLE `hlstats_Maps_Counts` (
   `headshots` int(11) NOT NULL,
   PRIMARY KEY  (`game`,`map`),
   INDEX ( `rowId` )
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `hlstats_Mods_Defaults` (
   `code` varchar(32) NOT NULL,
   `parameter` varchar(50) NOT NULL,
   `value` varchar(128) NOT NULL,
   PRIMARY KEY  (`code`,`parameter`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Mods_Defaults`
@@ -3854,7 +3854,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Mods_Supported` (
   `code` varchar(32) NOT NULL,
   `name` varchar(128) NOT NULL,
   PRIMARY KEY  (`code`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Mods_Supported`
@@ -3878,7 +3878,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_LoginFailures` (
   `failures` int(10) unsigned NOT NULL default '0',
   `last_failure` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY  (`key`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -3897,7 +3897,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_LoginLog` (
   KEY `time` (`time`),
   KEY `username` (`username`, `time`),
   KEY `address` (`address`, `time`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -3918,7 +3918,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Passkeys` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `credential_id` (`credential_id`),
   KEY `username` (`username`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -3933,7 +3933,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_TwoFactor` (
   `created` int(10) unsigned NOT NULL default '0',
   `last_used` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY (`username`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -3948,7 +3948,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_RecoveryCodes` (
   `used` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `username_code` (`username`, `code_hash`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -3962,7 +3962,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Options` (
   `opttype` TINYINT NOT NULL DEFAULT '1',
   PRIMARY KEY  (`keyname`),
   INDEX ( `opttype` )
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Options`
@@ -4050,7 +4050,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Options_Choices` (
   `isDefault` tinyint(1) NOT NULL default '0',
   PRIMARY KEY  (`keyname`,`value`),
   KEY `keyname` (`keyname`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 INSERT INTO `hlstats_Options_Choices` (`keyname`, `value`, `text`, `isDefault`) VALUES
@@ -4178,7 +4178,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_PlayerNames` (
   `hits` int(11) unsigned NOT NULL default '0',
   PRIMARY KEY  (`playerId`,`name`),
   KEY `name16` (`name`(16))
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Table structure for table `hlstats_Players`
@@ -4225,7 +4225,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Players` (
   KEY `game` (`game`),
   KEY `kills` (`kills`),
   KEY `hideranking` (`hideranking`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -4240,7 +4240,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Players_Awards` (
   `count` int(11) unsigned NOT NULL default '0',
   `game` varchar(32) NOT NULL,
   PRIMARY KEY  (`awardTime`,`awardId`,`playerId`,`game`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -4266,7 +4266,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Players_History` (
   `skill_change` int(11) NOT NULL default '0',
   UNIQUE KEY `eventTime` (`eventTime`,`playerId`,`game`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -4278,7 +4278,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Players_Ribbons` (
   `playerId` int(11) unsigned NOT NULL default '0',
   `ribbonId` int(11) unsigned NOT NULL default '0',
   `game` varchar(32) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -4293,7 +4293,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_PlayerUniqueIds` (
   `merge` int(10) unsigned default NULL,
   PRIMARY KEY  (`uniqueId`,`game`),
   KEY `playerId` (`playerId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -4311,7 +4311,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Ranks` (
   PRIMARY KEY  (`rankId`),
   UNIQUE KEY `rankgame` (`image`,`game`),
   KEY `game` (`game`(8))
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=1 ;
 
 --
 -- Dumping data for table `hlstats_Ranks`
@@ -4480,7 +4480,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Ribbons` (
   `ribbonName` varchar(50) NOT NULL,
   PRIMARY KEY  (`ribbonId`),
   UNIQUE KEY `award` (`awardCode`,`awardCount`,`game`, `special`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Ribbons`
@@ -6303,7 +6303,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Roles` (
   `deaths` int(6) unsigned NOT NULL default '0',
   PRIMARY KEY  (`roleId`),
   UNIQUE KEY `gamecode` (`game`,`code`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Roles`
@@ -6519,7 +6519,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Servers` (
   `last_event` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY  (`serverId`),
   UNIQUE KEY `addressport` (`address`,`port`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci PACK_KEYS=0;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci PACK_KEYS=0;
 
 -- --------------------------------------------------------
 
@@ -6534,7 +6534,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Servers_Config` (
   `serverConfigId` int(11) unsigned NOT NULL auto_increment,
   PRIMARY KEY  (`serverId`,`parameter`),
   KEY `serverConfigId` (`serverConfigId`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -6547,7 +6547,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Servers_Config_Default` (
   `value` varchar(128) NOT NULL,
   `description` mediumtext,
   PRIMARY KEY  (`parameter`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Servers_Config_Default`
@@ -6604,7 +6604,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Servers_VoiceComm` (
   `serverType` tinyint(4) NOT NULL default '0',
   PRIMARY KEY  (`serverId`),
   UNIQUE KEY `address` (`addr`,`UDPPort`,`queryPort`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -6623,7 +6623,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_server_load` (
   `fps` varchar(10) NOT NULL default '0',
   KEY `server_id` (`server_id`),
   KEY `timestamp` (`timestamp`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -6639,7 +6639,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_DiscordCache` (
   `error` varchar(32) NOT NULL default '',
   `fetched` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY  (`source`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -6653,7 +6653,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_SteamProfiles` (
   `avatar` varchar(255) NOT NULL default '',
   `fetched` int(10) unsigned NOT NULL default '0',
   PRIMARY KEY  (`communityId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -6672,7 +6672,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Teams` (
   `playerlist_index` tinyint(3) unsigned NOT NULL default '0',
   PRIMARY KEY  (`teamId`),
   UNIQUE KEY `gamecode` (`game`,`code`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Teams`
@@ -6763,7 +6763,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Trend` (
   `max_slots` int(11) NOT NULL default '0',
   KEY `game` (`game`),
   KEY `timestamp` (`timestamp`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -6777,7 +6777,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Users` (
   `acclevel` INT(11) NOT NULL default '0',
   `playerId` INT(11) NOT NULL default '0',
   PRIMARY KEY  (`username`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Users`
@@ -6803,7 +6803,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Weapons` (
   UNIQUE KEY `gamecode` (`game`,`code`),
   KEY `code` (`code`),
   KEY `modifier` (`modifier`)
-) ENGINE=MyISAM  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `hlstats_Weapons`
