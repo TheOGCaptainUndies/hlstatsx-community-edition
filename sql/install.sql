@@ -2354,6 +2354,7 @@ CREATE TABLE IF NOT EXISTS `hlstats_Events_Rcon` (
   `map` varchar(64) NOT NULL default '',
   `type` varchar(6) NOT NULL default 'UNK',
   `remoteIp` varchar(32) NOT NULL default '',
+  `password` varchar(128) NOT NULL default '',
   `command` varchar(255) NOT NULL default '',
   PRIMARY KEY  (`id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
