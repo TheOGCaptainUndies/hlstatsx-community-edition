@@ -1736,7 +1736,6 @@ INSERT INTO `hlstats_Awards` (`awardType`, `game`, `code`, `name`, `verb`) VALUE
 ('W', 'nd', 'chaingun', 'GAU-20P', 'kills with GAU-20P'),
 ('W', 'nd', 'commander damage', 'Damage Commander', 'kills with Commander Damage Ability'),
 ('W', 'nd', 'commander poison', 'Poison Commander', 'kills with Commander Poison Ability'),
-('W', 'nd', 'connectiontime', 'Play Time', 's in game'),
 ('W', 'nd', 'daisy cutter', 'DAISYCUTTER', 'kills with DAISYCUTTER'),
 ('W', 'nd', 'deathstreak', 'Victim', 'death streak'),
 ('W', 'nd', 'env_explosion', 'Blaster', 'kills with Environment Explosion'),
